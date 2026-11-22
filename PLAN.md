@@ -15,7 +15,7 @@ Seven-day arc. Every milestone has acceptance criteria that can be checked by a 
 ### Day 6 progress
 
 - [x] Light/dark theme, `?` shortcuts overlay, localStorage persistence, benchmark budget (tests/bench.test.ts, run by check.sh)
-- [ ] Installable offline PWA (manifest + service worker)
+- [x] Installable offline PWA (manifest + service worker; tests/pwa.test.ts)
 - [ ] Playwright e2e for the core flows
 
 ## Stretch

@@ -52,3 +52,10 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Added `tests/bench.test.ts`: median-of-15 solve time under 50 ms for every goal, and the Pareto sweep under 2 s. It runs in `check.sh`, so CI enforces it.
 - Learned: median timings are stable enough for a CI budget where single-run timings are not.
 - Next: Day 6 remainder: installable offline PWA (manifest, service worker) and Playwright e2e (needs a browser download; check availability first).
+
+## 2026-11-22 (Day 6, part 2)
+
+- Added the installable offline PWA: `public/manifest.webmanifest`, `public/icon.svg`, `public/sw.js` (precaches the shell; network-first for navigations with cached fallback; cache-first for same-origin assets; old caches dropped on activate). Registered from `main.ts` in production builds only, so dev is not affected by a stale worker.
+- `tests/pwa.test.ts` checks the manifest and icon files, and runs the service worker against fake `caches`/`self` objects: precache, cleanup, offline hits, and ignoring non-GET and cross-origin requests. Added `src/vite-env.d.ts` and a lint override for the worker globals.
+- Learned: no `@types/node` and no browser here, so tests load assets via Vite `?raw` imports instead of `node:fs`.
+- Next: Playwright e2e for core flows. No browser is installed in this environment, so it needs a download step in CI; then Day 7.
